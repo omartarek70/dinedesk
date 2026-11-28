@@ -1,3 +1,4 @@
+import { MOCK, mockCall } from './mock';
 export const API = (import.meta as any).env?.VITE_API_URL ??
   (['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://127.0.0.1:5056' : 'https://dinedesk-api.example.invalid');
 export type Role = 'Owner' | 'Waiter' | 'Kitchen';
@@ -7,6 +8,11 @@ export const saveSession = (t: string, u: User) => { localStorage.setItem('dd.to
 export const logout = () => { localStorage.removeItem('dd.token'); localStorage.removeItem('dd.user'); location.href = '/login'; };
 export async function api<T = any>(path: string, body?: unknown, method?: string): Promise<T> {
   const s = session(); let res: Response;
+  if (MOCK) {
+    const m = await mockCall(method ?? (body !== undefined ? 'POST' : 'GET'), path, body as any, s?.token ?? null);
+    if (!m.ok) { if (m.status === 401 && s) logout(); throw new Error(m.message); }
+    return m.data as T;
+  }
   try {
     res = await fetch(`${API}/api/${path}`, { method: method ?? (body !== undefined ? 'POST' : 'GET'), headers: { 'content-type': 'application/json', ...(s ? { Authorization: `Bearer ${s.token}` } : {}) }, body: body !== undefined ? JSON.stringify(body) : undefined });
   } catch { throw new Error('Cannot reach the server.'); }

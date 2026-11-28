@@ -2,7 +2,7 @@
 
 Restaurant and cafe management: floor map, table orders, kitchen and bar display, reservations, split bills and sales reports.
 
-**Live demo:** not deployed yet (the code runs locally, see below).
+**Live demo:** https://dinedesk-tau.vercel.app (demo data; runs on an in-browser mock of the API, see below)
 **Stack:** React 18 + Vite + TypeScript, ASP.NET Core 8 Web API, EF Core, SQLite for local dev (PostgreSQL via `DATABASE_URL`), JWT auth.
 
 ![Floor](docs/screenshots/01-floor.png)
@@ -40,3 +40,8 @@ Hosted: set `DATABASE_URL` and `JWT_KEY` on the API and `VITE_API_URL` on the we
 - Demo data is fake. Times are UTC in this demo. Refresh is polling every 5 to 10 seconds, not websockets.
 - No printer or card terminal integration, no stock/recipe tracking, no online ordering, no tips, no void-with-reason flow (a started item cannot be removed by a waiter).
 - Service charge and VAT rates are fixed in code.
+
+
+## Live demo note
+
+The hosted demo has no server: `web/src/mock.ts` is a TypeScript port of the API rules in `backend/`, seeded with demo data and kept in `sessionStorage` (it resets when the tab closes). Free hosting for .NET containers was not available without a card, so the real ASP.NET Core backend runs locally (`dotnet run`, or `docker build backend/DineDesk.Api`) and is covered by `docs/smoke.sh`. The mock is a separate implementation and is not tested by that script. Logins: owner@, waiter@, kitchen@dinedesk.demo, password Demo@12345.
