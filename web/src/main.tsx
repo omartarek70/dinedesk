@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './styles.css';
+import ThemeToggle, { initTheme } from './ThemeToggle';
+initTheme();
 import Shell from './Shell';
 import Login from './pages/Login';
 import Floor from './pages/Floor';
@@ -14,7 +16,7 @@ import { session } from './api';
 const Guard = ({ children }: { children: React.ReactElement }) => session() ? children : <Navigate to="/login" replace />;
 const Home = () => <Navigate to={session()?.user.role === 'Kitchen' ? '/kitchen' : '/floor'} replace />;
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter><Routes>
+  <><ThemeToggle /><BrowserRouter><Routes>
     <Route path="/login" element={<Login />} />
     <Route element={<Guard><Shell /></Guard>}>
       <Route path="/" element={<Home />} />
@@ -22,4 +24,4 @@ createRoot(document.getElementById('root')!).render(
       <Route path="/reservations" element={<Reservations />} /><Route path="/menu" element={<MenuPage />} /><Route path="/reports" element={<Reports />} />
     </Route>
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes></BrowserRouter>);
+  </Routes></BrowserRouter></>);
