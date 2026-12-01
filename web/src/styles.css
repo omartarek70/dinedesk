@@ -58,3 +58,9 @@ html[data-theme="dark"] .side { background:#0a0a10; }
 html[data-theme="dark"] .login-wrap { background: radial-gradient(1200px 700px at 25% 40%, var(--soft), transparent 70%), var(--bg); }
 .theme-toggle { position:fixed; right:16px; bottom:16px; z-index:80; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:grid; place-items:center; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.18); }
 .theme-toggle:hover { border-color:var(--brand-2); color:var(--brand); }
+
+/* dark mode: floor tables */
+html[data-theme="dark"] .tbl { background:var(--card); color:var(--ink); }
+html[data-theme="dark"] .tbl.Free { border-color:#245a40; }
+html[data-theme="dark"] .tbl.Occupied { border-color:var(--brand-2); background:#2a1c14; }
+html[data-theme="dark"] .tbl.Reserved { border-color:#8a6a1f; background:#2a2412; }
